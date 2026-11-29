@@ -47,10 +47,13 @@ of picking one agent blind and hoping.
   ratings, settings. Export/import JSON backup. Reset button.
 - **Live model:** Google Gemini REST API (`generativelanguage.googleapis.com`,
   `v1beta`, `generateContent` / `streamGenerateContent?alt=sse`). Default
-  model **`gemini-3.5-flash`**; fallback order `gemini-3.6-flash`,
-  `gemini-2.5-flash`. Reason: web search on 23 Nov 2026 shows Gemini 2.5
-  models return 404 "no longer available to new users" for new keys, and
-  `gemini-3.5-flash` / `gemini-3.6-flash` answer on new free keys. The model
+  model **`gemini-3.8-flash`**; fallback order `gemini-3.6-flash`,
+  `gemini-3.5-flash-lite`. Reason: checked 29 Nov 2026 against Google's
+  Gemini API release notes: `gemini-3.8-flash` is the current stable Flash
+  model, `gemini-3.6-flash` is the previous generation (still stable), and
+  `gemini-3.5-flash-lite` is the stable low-latency option. The older
+  `gemini-2.5-flash` and `gemini-3.5-flash` are deprecated and not offered.
+  The model
   is a setting, not hardcoded in one place, so the next retirement is a
   one-line change. Persona temperatures differ (Analyst 0.2, Researcher 0.4,
   Coder 0.3, Writer 0.9, Planner 0.7) so live bids genuinely differ.

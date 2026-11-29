@@ -1,7 +1,8 @@
 // Live Gemini calls (REST, v1beta). Used only when the user pastes their own
 // free Gemini API key in Settings. Key is read from localStorage at call time
-// and never stored anywhere else. Default model gemini-3.5-flash — verified
-// 23 Nov 2026 as working on new free keys; 2.5 models 404 for new users.
+// and never stored anywhere else. Default model gemini-3.8-flash, verified
+// 29 Nov 2026 against Google's Gemini API release notes; the 2.5 and 3.5
+// Flash models are deprecated and no longer offered.
 import { MODEL_FALLBACKS } from "./engine.js";
 
 const BASE = "https://generativelanguage.googleapis.com/v1beta/models";

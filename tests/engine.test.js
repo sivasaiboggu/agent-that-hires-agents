@@ -132,8 +132,11 @@ test("ledger maths: charge subtracts exactly", () => {
 });
 
 test("model fallbacks start with the verified current model", () => {
-  assert.equal(MODEL_FALLBACKS[0], "gemini-3.5-flash");
-  assert.ok(MODEL_FALLBACKS.includes("gemini-2.5-flash"));
+  assert.equal(MODEL_FALLBACKS[0], "gemini-3.8-flash");
+  assert.ok(MODEL_FALLBACKS.includes("gemini-3.5-flash-lite"));
+  for (const dead of ["gemini-2.5-flash", "gemini-2.5-flash-lite", "gemini-3.5-flash", "gemini-2.0-flash"]) {
+    assert.ok(!MODEL_FALLBACKS.includes(dead), `fallback list must not offer retired model ${dead}`);
+  }
 });
 
 test("no banned cliché copy in the app's visible text", () => {

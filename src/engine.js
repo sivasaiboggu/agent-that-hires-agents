@@ -138,6 +138,6 @@ export function applyCharge(balance, price) {
   return balance - price;
 }
 
-export const MODEL_FALLBACKS = ["gemini-3.5-flash", "gemini-3.6-flash", "gemini-2.5-flash"];
+export const MODEL_FALLBACKS = ["gemini-3.8-flash", "gemini-3.6-flash", "gemini-3.5-flash-lite"];
 
 export const BANNED_COPY = ["seamless", "supercharge", "elevate", "unlock", "revolutionize", "AI-powered"];

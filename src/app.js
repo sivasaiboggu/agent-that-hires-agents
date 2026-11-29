@@ -11,7 +11,7 @@ const persona = (id) => PERSONAS.find((p) => p.id === id);
 
 function defaultState() {
   return {
-    settings: { apiKey: "", model: "gemini-3.5-flash" },
+    settings: { apiKey: "", model: "gemini-3.8-flash" },
     balance: START_BALANCE,
     personas: JSON.parse(JSON.stringify(PERSONAS)),
     tasks: [],
@@ -218,9 +218,9 @@ function renderSettings() {
     <p class="hint">Free key from Google AI Studio. Without one, the app runs on cached bids — nothing is faked as live. ${liveMode() ? "Live mode is on." : "Live mode is off."}</p>
     <label>API key<input id="apiKey" type="password" value="${esc(s.apiKey)}" placeholder="Paste your free Gemini API key" autocomplete="off"></label>
     <label>Model<select id="modelSel">
-      ${["gemini-3.5-flash", "gemini-3.6-flash", "gemini-2.5-flash"].map((m) => `<option ${s.model === m ? "selected" : ""}>${m}</option>`).join("")}
+      ${["gemini-3.8-flash", "gemini-3.6-flash", "gemini-3.5-flash-lite"].map((m) => `<option ${s.model === m ? "selected" : ""}>${m}</option>`).join("")}
     </select></label>
-    <p class="hint">Default gemini-3.5-flash: Gemini 2.5 models return 404 for new keys (checked 23 Nov 2026). If a model fails, the app tries the next one.</p>
+    <p class="hint">Default gemini-3.8-flash, the current Flash model (checked 29 Nov 2026). If a model fails, the app tries the next one.</p>
     <div class="btn-row"><button class="btn primary" id="saveKey">Save key</button><button class="btn" id="testKeyBtn">Test key</button><button class="btn" id="clearKey">Remove key</button></div>
     <p id="keyMsg" class="hint"></p>
     <h3 class="sub">Your data</h3>
